@@ -37,19 +37,16 @@ ARIOS is publicly deployed and accessible through the web.
 
 ## ✨ Features
 
-- 💬 Conversational AI chatbot
-- ⚡ Fast React-based interface
-- 🔌 REST API powered by FastAPI
-- ☁️ Cloud-deployed backend
-- 🌐 Public web application
-- 🤖 Autonomous task execution
-- 📊 Real-time task status and progress tracking
-- 🔗 Google ADK agent architecture
-- 💾 Firestore integration
-- 📝 Markdown + GitHub Flavored Markdown rendering
-- 📱 Responsive web interface
-- ⚙️ Task and system status handling
-- 🛡️ Graceful AI/API error handling
+- 🌌 Cosmic glassmorphic rounded-frame web interface with glowing planetary hero stage
+- 🧭 Smooth in-page navigation (`Home`, `Features`, `Architecture`, `Tech Stack`) + mobile slide-out drawer
+- 💬 Interactive taskmaster workspace with prompt suggestions and local conversation history (up to 10 recent chats)
+- ⚡ Fast React + Vite interface with `Instrument Sans`, `Mulish`, and `Source Code Pro` typography
+- 🔌 REST API powered by FastAPI (`POST /tasks`, `GET /tasks/{task_id}`, `POST /chat`)
+- 🤖 Autonomous multi-agent task execution via Google ADK & Gemini
+- 📊 Real-time task status and progress tracking (`queued`, `planning`, `working`, `completed`)
+- 💾 Cloud Firestore integration with automatic in-memory fallback
+- 📝 Markdown + GitHub Flavored Markdown rendering with copy & retry controls
+- ⚙️ Settings & About modals and graceful AI/API error handling
 
 ---
 
@@ -59,7 +56,8 @@ ARIOS is publicly deployed and accessible through the web.
 - React
 - Vite
 - JavaScript
-- CSS
+- CSS (custom cosmic glassmorphic theme + Google Fonts)
+- `react-markdown` & `remark-gfm`
 - Firebase SDK
 
 ### Backend
@@ -186,13 +184,30 @@ GET /tasks/{task_id}
 
 ---
 
+## 💻 Local Development
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+By default, the frontend connects to `https://arios-backend.onrender.com`. To point it to a different backend URL, set `VITE_API_URL` in `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:8000
+```
+
+---
+
 ## ☁️ Deployment
 
 ### Frontend
-The frontend is deployed using Vercel.
+The frontend is deployed using Vercel (`frontend/`).
 
 ### Backend
-The FastAPI backend is deployed using Cloud Firestore.
+The FastAPI backend powers the REST API, Google ADK agent runner, and background task execution, backed by Google Cloud Firestore (with in-memory fallback when Firestore is unavailable).
 
 ### Source Control
 The project is maintained using GitHub.
@@ -204,7 +219,7 @@ GitHub
    │
    ├── Frontend → Vercel
    │
-   └── Backend → Firestore
+   └── Backend  → FastAPI Service (+ Cloud Firestore)
 ```
 
 ---
